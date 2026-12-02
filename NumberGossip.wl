@@ -1,5 +1,7 @@
 #!/usr/bin/env wolframscript
 (* http://mathworld.wolfram.com/topics/SpecialNumbers.html *)
+(* https://numbergossip.com/39/ *)
+(* https://www.numbersaplenty.com/39 *)
 max = 100000;
 
 Triangular[n_] := PolygonalNumber[3,n]
@@ -75,10 +77,14 @@ AmicableQ[n_] := If[Nest[s, n, 2] == n && ! DivisorSigma[1, n] - n == n, True, F
 AmicableValues = Select[Range[max], AmicableQ[ # ] &]
 Amicable[n_] := If[ n <= Length[AmicableValues], AmicableValues[[n]], max+1 ] (* OEIS A063990 *)
 
+MagicHexagonValues = {1, 38}
+MagicHexagon[n_] := If[ n <= Length[MagicHexagonValues], MagicHexagonValues[[n]], max+1 ] (* https://mathworld.wolfram.com/MagicHexagon.html *)
+
 bulkFunctions = {
   Amicable,
   BusyBeaver,
   Carmichael,
+  MagicHexagon,
   Palindrome,
   Practical
 }
