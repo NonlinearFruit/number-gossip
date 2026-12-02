@@ -23,6 +23,46 @@ There are currently $properties properties that are populated and by default the
 - Clone this repo
 - [Bonus] Add number gossip [script][script] to your path (with proper path to database)
 
+### Via Podman
+
+Uses the [official Wolfram Engine image](https://hub.docker.com/r/wolframresearch/wolframengine).
+
+#### Activate (one time)
+
+The Wolfram Engine needs a [free developer license](https://www.wolfram.com/engine/). Store it in a named volume:
+
+\`\`\`
+podman volume create wolfram-license
+
+podman run --rm -it \\
+  -v wolfram-license:/home/wolframengine/.WolframEngine/Licensing \\
+  docker.io/wolframresearch/wolframengine
+\`\`\`
+
+Enter your Wolfram ID and password at the prompt, then \`Quit\`.
+
+#### Run
+
+\`\`\`
+podman run --rm -it \\
+  --user=root \\
+  -v wolfram-license:/root/.WolframEngine/Licensing \\
+  -v .:/work \\
+  -w /work \\
+  docker.io/wolframresearch/wolframengine \\
+  wolframscript -file NumberGossip.wl
+\`\`\`
+
+The output is \`./numbergossip.txt\`.
+
+#### Clean Up
+
+Remove the license volume (you will need to activate again next time):
+\`\`\`
+podman volume rm wolfram-license
+podman rmi docker.io/wolframresearch/wolframengine
+\`\`\`
+
 ## Generate the Database
 
 To run the script and generate the output file, try:

@@ -2,6 +2,7 @@
 
 This project generates a number property database. For example, 1 is:
 
+ - Bagel
  - CatalanNumber
  - Cubic
  - Factorial
@@ -14,23 +15,22 @@ This project generates a number property database. For example, 1 is:
  - Tetrahedral
  - Triangular
  - BusyBeaver
- - Deficient
  - Palindrome
  - Practical
 
 The resulting database is in the form of a text file. Where line #1 has a space separated list of properties for the number 1. Here is an example for the numbers 1 through 10:
 
 ```
-CatalanNumber Cubic Factorial Fibonacci Lucas MagicSquare Octohedral Pentagonal Square Tetrahedral Triangular BusyBeaver Deficient Palindrome Practical
-Cake CatalanNumber ColossallyAbundant Factorial Fibonacci LazyCaterer PowerOf2 Prime ePrime Deficient Palindrome Practical
-Fibonacci Lucas PiPrime PowerOf3 Prime Triangular Deficient Palindrome
-Cake LazyCaterer Lucas PowerOf2 PowerOf4 Square Tetrahedral Deficient Palindrome Practical
-CatalanNumber Fibonacci MagicSquare Pentagonal PowerOf5 Prime Deficient Palindrome
-ColossallyAbundant Factorial Octohedral Perfect PowerOf6 Triangular BusyBeaver Palindrome Practical
-LazyCaterer Lucas PowerOf7 Prime Deficient Palindrome
-Cake Cubic Fibonacci PowerOf2 PowerOf8 Deficient Palindrome Practical
-PowerOf3 PowerOf9 Square Deficient Palindrome
-Tetrahedral Triangular Deficient
+Bagel CatalanNumber Cubic Factorial Fibonacci Lucas MagicSquare Octohedral Pentagonal Square Tetrahedral Triangular BusyBeaver Palindrome Practical
+Bagel Cake CatalanNumber ColossallyAbundant Factorial Fibonacci LazyCaterer PowerOf2 Prime ePrime Palindrome Practical
+Fibonacci Lucas PiPrime PowerOf3 Prime Triangular Palindrome
+Cake LazyCaterer Lucas PowerOf2 PowerOf4 Square Tetrahedral Palindrome Practical
+CatalanNumber Fibonacci MagicSquare Pentagonal PowerOf5 Prime Palindrome
+Bagel ColossallyAbundant Factorial Octohedral Perfect PowerOf6 Triangular BusyBeaver Palindrome Practical
+LazyCaterer Lucas PowerOf7 Prime Palindrome
+Cake Cubic Fibonacci PowerOf2 PowerOf8 Palindrome Practical
+PowerOf3 PowerOf9 Square Palindrome
+Tetrahedral Triangular
 ```
 
 There are currently 31 properties that are populated and by default the script calculates only for 1 through 100k.
