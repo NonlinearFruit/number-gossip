@@ -85,11 +85,15 @@ bulkFunctions = {
 Do[AppendTo[generatingFunctions, bulkFunction], {bulkFunction, bulkFunctions}];
 
 store = ConstantArray["", max + 1];
-CalculateValues[generatingFunction_] := Module[{current, index},
+CalculateValues[generatingFunction_] := Module[{current, index, previous},
   index = 1;
   current = generatingFunction[index];
+  previous = {};
   While[current <= max,
-    store[[current]] = StringTrim[store[[current]] <> " " <> ToString[generatingFunction]];
+    If[! MemberQ[previous, current],
+      AppendTo[previous, current];
+      store[[current]] = StringTrim[store[[current]] <> " " <> ToString[generatingFunction]]
+    ];
     index++;
     current = generatingFunction[index];
   ];
