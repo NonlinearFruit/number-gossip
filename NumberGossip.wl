@@ -98,7 +98,7 @@ CalculateValues[generatingFunction_] := Module[{current, index, previous},
   While[current <= max,
     If[! MemberQ[previous, current],
       AppendTo[previous, current];
-      store[[current]] = StringTrim[store[[current]] <> " " <> ToString[generatingFunction]]
+      store[[current]] = StringTrim[store[[current]] <> " " <> ToString[generatingFunction] <> "(" <> ToString[--index] <> ")"]
     ];
     index++;
     current = generatingFunction[index];
