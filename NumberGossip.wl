@@ -28,6 +28,7 @@ Pancake[n_] := PolygonalNumber[3,n] + 1 (* OEIS A000124 *)
 Cake[n_] := Binomial[n, 3] + Binomial[n, 2] + Binomial[n, 1] + Binomial[n, 0] (* OEIS A000125 *)
 MagicSquare[n_] := n * (n^2 + 1)/2 (* OEIS A006003 *)
 Bagel[n_] := First[LinearRecurrence[{4, -6, 4, -1}, {1, 2, 6, 13, 24}, {n}]] (* OEIS A003600 *)
+GiftExchange[n_] := (-1)^n HypergeometricPFQ[{- n, 1}, {}, 1] (* OEIS A000166 *)
 
 generatingFunctions = {
   Bagel,
@@ -37,10 +38,11 @@ generatingFunctions = {
   Cubic,
   Factorial,
   Fibonacci,
-  Pancake,
+  GiftExchange,
   Lucas,
   MagicSquare,
   Octohedral,
+  Pancake,
   Pentagonal,
   Perfect,
   PhiPrime,
