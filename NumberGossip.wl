@@ -24,7 +24,7 @@ PowerOf9[n_] := 9^n
 Tetrahedral[n_] := Binomial[n+2, 3]
 Cubic[n_] := n^3
 Octohedral[n_] := 1/3 * n * (2 * n^2 + 1)
-LazyCaterer[n_] := PolygonalNumber[3,n] + 1 (* OEIS A000124 *)
+Pancake[n_] := PolygonalNumber[3,n] + 1 (* OEIS A000124 *)
 Cake[n_] := Binomial[n, 3] + Binomial[n, 2] + Binomial[n, 1] + Binomial[n, 0] (* OEIS A000125 *)
 MagicSquare[n_] := n * (n^2 + 1)/2 (* OEIS A006003 *)
 Bagel[n_] := First[LinearRecurrence[{4, -6, 4, -1}, {1, 2, 6, 13, 24}, {n}]] (* OEIS A003600 *)
@@ -37,7 +37,7 @@ generatingFunctions = {
   Cubic,
   Factorial,
   Fibonacci,
-  LazyCaterer,
+  Pancake,
   Lucas,
   MagicSquare,
   Octohedral,
